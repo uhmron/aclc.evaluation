@@ -1,0 +1,330 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Evaluation API Test Client</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10; --surface: #111420; --border: #1e2438;
+    --accent: #00d4ff; --accent2: #ff6b35; --success: #22c55e;
+    --text: #e2e8f0; --muted: #64748b; --code-bg: #0d1117;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'Syne',sans-serif; min-height:100vh; }
+  body::before { content:''; position:fixed; inset:0; background-image:linear-gradient(rgba(0,212,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.03) 1px,transparent 1px); background-size:40px 40px; pointer-events:none; z-index:0; }
+  .wrap { max-width:980px; margin:0 auto; padding:40px 24px; position:relative; z-index:1; }
+  h1 { font-size:32px; font-weight:800; letter-spacing:-1px; margin-bottom:6px; }
+  h1 span { color:var(--accent); }
+  .sub { color:var(--muted); font-size:14px; margin-bottom:32px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media(max-width:760px){.grid{grid-template-columns:1fr;}.row{flex-direction:column;align-items:stretch}.row .field{width:100%;}.row .field[style]{max-width:none!important;}}
+  label { display:block; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); letter-spacing:1px; margin-bottom:6px; text-transform:uppercase; }
+  select, input, textarea {
+    width:100%; background:var(--code-bg); border:1px solid var(--border);
+    color:var(--text); font-family:'JetBrains Mono',monospace; font-size:13px;
+    padding:10px 12px; border-radius:3px; outline:none; transition:border-color .2s;
+  }
+  select:focus, input:focus, textarea:focus { border-color:var(--accent); }
+  textarea { resize:vertical; min-height:170px; }
+  .field { margin-bottom:16px; }
+  .row { display:flex; gap:10px; align-items:flex-end; }
+  .row .field { flex:1; margin-bottom:0; }
+  .btn { font-family:'Syne',sans-serif; font-weight:700; font-size:13px; padding:11px 22px; border-radius:3px; cursor:pointer; border:none; transition:all .2s; white-space:nowrap; }
+  .btn-primary { background:var(--accent); color:#000; }
+  .btn-primary:hover { background:#00b8d9; }
+  .btn-sm { font-size:11px; padding:6px 14px; font-family:'JetBrains Mono',monospace; }
+  .btn-outline { background:transparent; border:1px solid var(--border); color:var(--muted); }
+  .btn-outline:hover { border-color:var(--accent); color:var(--accent); }
+  .panel { background:var(--surface); border:1px solid var(--border); border-radius:4px; overflow:hidden; margin-top:20px; }
+  .panel-head { display:flex; align-items:center; gap:10px; padding:12px 16px; background:rgba(255,255,255,.02); border-bottom:1px solid var(--border); font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); }
+  .status-badge { font-family:'JetBrains Mono',monospace; font-size:11px; padding:2px 8px; border-radius:2px; font-weight:700; }
+  .s2xx { background:rgba(34,197,94,.15); color:#22c55e; }
+  .s4xx { background:rgba(251,191,36,.15); color:#fbbf24; }
+  .s5xx { background:rgba(239,68,68,.15);  color:#ef4444; }
+  #responseBody { padding:16px; font-family:'JetBrains Mono',monospace; font-size:12px; line-height:1.7; overflow-x:auto; white-space:pre; color:#94a3b8; min-height:220px; }
+  .presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+  .preset { font-family:'JetBrains Mono',monospace; font-size:11px; padding:5px 12px; border:1px solid var(--border); background:var(--surface); color:var(--muted); cursor:pointer; border-radius:2px; transition:all .2s; }
+  .preset:hover { border-color:var(--accent); color:var(--accent); }
+  .divider { border:none; border-top:1px solid var(--border); margin:24px 0; }
+  .token-display { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--success); background:rgba(34,197,94,.06); border:1px solid rgba(34,197,94,.2); padding:8px 12px; border-radius:3px; margin-top:8px; word-break:break-all; display:none; }
+  .loading { display:none; color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:12px; animation:blink 1s infinite; }
+  .method-badge { font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; padding:3px 8px; border-radius:2px; letter-spacing:1px; }
+  .GET { background:rgba(34,197,94,.1); color:#22c55e; border:1px solid rgba(34,197,94,.3); }
+  .POST { background:rgba(0,212,255,.1); color:#00d4ff; border:1px solid rgba(0,212,255,.3); }
+  .PATCH { background:rgba(124,58,237,.1); color:#a78bfa; border:1px solid rgba(124,58,237,.3); }
+  .DELETE { background:rgba(239,68,68,.1); color:#ef4444; border:1px solid rgba(239,68,68,.3); }
+  .note { color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:11px; line-height:1.6; margin-top:8px; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Teacher <span>Evaluation</span></h1>
+  <p class="sub">Live JSON test client for the Teacher Evaluation API running on XAMPP</p>
+
+  <div class="presets">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);align-self:center;">QUICK LOAD -></span>
+    <button class="preset" onclick="loadPreset('stats')">Stats</button>
+    <button class="preset" onclick="loadPreset('teachers')">Teachers</button>
+    <button class="preset" onclick="loadPreset('subjects')">Subjects</button>
+    <button class="preset" onclick="loadPreset('question_parts')">Question Parts</button>
+    <button class="preset" onclick="loadPreset('questions')">Questions</button>
+    <button class="preset" onclick="loadPreset('students')">Students</button>
+    
+    <button class="preset" onclick="loadPreset('createTeacher')">Create Teacher</button>
+    <button class="preset" onclick="loadPreset('createSubject')">Create Subject</button>
+    <button class="preset" onclick="loadPreset('createPart')">Create Question Part</button>
+    <button class="preset" onclick="loadPreset('createQuestion')">Create Questions</button>
+    <button class="preset" onclick="loadPreset('createStudent')">Add College Student</button>
+    <button class="preset" onclick="loadPreset('createShsStudent')">Add SHS Student</button>
+
+    <button class="preset" onclick="loadPreset('loginCollege')">Login College</button>
+    <button class="preset" onclick="loadPreset('loginShs')">Login SHS</button>
+    <button class="preset" onclick="loadPreset('refreshToken')">Refresh Token</button>
+    <button class="preset" onclick="loadPreset('logout')">Logout</button>
+  </div>
+
+  <div class="field">
+    <label>Saved Bearer Token (auto-filled after login)</label>
+    <div style="display:flex;gap:8px;">
+      <input type="text" id="savedToken" placeholder="Token will appear here after login..." />
+      <button class="btn btn-outline btn-sm" onclick="useToken()">USE</button>
+      <button class="btn btn-outline btn-sm" onclick="clearToken()">CLEAR</button>
+    </div>
+    <div class="token-display" id="tokenDisplay"></div>
+    <p class="note">Role-based endpoints are filtered by the logged-in account: college admins see College data, SHS admins see Senior High data. The SHS preset loads the username only; enter that account's password before sending.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="grid">
+    <div>
+      <div class="row" style="margin-bottom:16px;">
+        <div class="field" style="max-width:120px;">
+          <label>Method</label>
+          <select id="method" onchange="updateMethod()">
+            <option>GET</option>
+            <option>POST</option>
+            <option>PATCH</option>
+            <option>DELETE</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>URL</label>
+          <input type="text" id="url" value="http://localhost/webdev/api/teachers" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Authorization Header</label>
+        <input type="text" id="authHeader" placeholder="Bearer your-token-here" />
+      </div>
+      <div class="field">
+        <label>Request Body (JSON)</label>
+        <textarea id="body" placeholder='{ "key": "value" }'></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="sendRequest()" style="width:100%">Send Request</button>
+      <div class="loading" id="loading" style="margin-top:8px;">Sending...</div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <div class="panel-head">
+          <span>RESPONSE</span>
+          <span id="methodBadge" class="method-badge GET">GET</span>
+          <span id="statusBadge" class="status-badge" style="display:none"></span>
+          <span id="responseTime" style="margin-left:auto;font-size:10px;"></span>
+        </div>
+        <pre id="responseBody">// Response will appear here</pre>
+      </div>
+      <p class="note">WSDL is still available at <span style="color:var(--accent);">http://localhost/webdev/api/index.php?wsdl</span> if you want SOAP testing.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const BASE = 'http://localhost';
+
+const PRESETS = {
+  loginCollege: {
+    method: 'POST', url: 'http://localhost/webdev/api/login',
+    body: '{\n  "username": "admin",\n  "password": ""\n}'
+  },
+  loginShs: {
+    method: 'POST', url: 'http://localhost/webdev/api/login',
+    body: '{\n  "username": "shs_admin",\n  "password": ""\n}'
+  },
+  refreshToken: {
+    method: 'POST', url: 'http://localhost/webdev/api/auth/refresh', body: ''
+  },
+  stats: {
+    method: 'GET', url: 'http://localhost/webdev/api/stats', body: ''
+  },
+  studentStats: {
+    method: 'GET', url: 'http://localhost/webdev/api/student-stats', body: ''
+  },
+  teachers: {
+    method: 'GET', url: 'http://localhost/webdev/api/teachers', body: ''
+  },
+  teacherById: {
+    method: 'GET', url: 'http://localhost/webdev/api/teachers/1', body: ''
+  },
+  subjects: {
+    method: 'GET', url: 'http://localhost/webdev/api/subjects', body: ''
+  },
+  students: {
+    method: 'GET', url: 'http://localhost/webdev/api/students', body: ''
+  },
+  createStudent: {
+    method: 'POST', url: 'http://localhost/webdev/api/students',
+    body: '{\n  "student_number": "21000631100",\n  "student_name": "Juan Dela Cruz",\n  "section": "BSIT 1A",\n  "department": "college",\n  "teacher_subject_assignments": [\n    { "teacher_id": 13, "subject_id": 18 },\n    { "teacher_id": 14, "subject_id": 22 }\n  ]\n}'
+  },
+  createShsStudent: {
+    method: 'POST', url: 'http://localhost/webdev/api/students',
+    body: '{\n  "student_number": "202600631100",\n  "student_name": "Maria Santos",\n  "section": "G11 STEM A",\n  "department": "shs",\n  "teacher_subject_assignments": [\n    { "teacher_id": 27, "subject_id": 1 }\n  ]\n}'
+  },
+  updateStudentNumber: {
+    method: 'PATCH', url: 'http://localhost/webdev/api/students/1',
+    body: '{\n  "student_number": "21000631101",\n  "student_name": "Juan Dela Cruz",\n  "section": "BSIT 1B",\n  "department": "college",\n  "teacher_subject_assignments": [\n    { "teacher_id": 13, "subject_id": 18 }\n  ]\n}'
+  },
+  deleteStudentNumber: {
+    method: 'DELETE', url: 'http://localhost/webdev/api/students/1', body: ''
+  },
+  questions: {
+    method: 'GET', url: 'http://localhost/webdev/api/questions?part_id=1&is_active=1', body: ''
+  },
+  createQuestion: {
+    method: 'POST', url: 'http://localhost/webdev/api/questions',
+    body: '{\n  "part_id": "Part Number",\n  "question_text": "New evaluation question?",\n  "question_order": "Order Number",\n  "is_active": "1 = Active" "2 = Inactive"\n}'
+  },
+  createTeacher: {
+    method: 'POST', url: 'http://localhost/webdev/api/teachers',
+    body: '{\n  "name": "New Teacher",\n  "department": "College",\n  "email": "new.teacher@example.com"\n}'
+  },
+  createSubject: {
+    method: 'POST', url: 'http://localhost/webdev/api/subjects',
+    body: '{\n  "subject_name": "New Subject",\n  "subject_code": "NS101",\n  "semester_id": 1,\n  "department": "college",\n  "is_active": 1\n}'
+  },
+  logout: {
+    method: 'POST', url: 'http://localhost/webdev/api/logout', body: ''
+  }
+};
+
+function loadPreset(name) {
+  const p = PRESETS[name];
+  if (!p) return;
+  document.getElementById('method').value = p.method;
+  document.getElementById('url').value = p.url;
+  document.getElementById('body').value = p.body;
+  updateMethod();
+}
+
+function updateMethod() {
+  const m = document.getElementById('method').value;
+  const bodyField = document.getElementById('body');
+  const badge = document.getElementById('methodBadge');
+  bodyField.disabled = m === 'GET' || m === 'DELETE';
+  bodyField.style.opacity = bodyField.disabled ? '0.4' : '1';
+  badge.textContent = m;
+  badge.className = 'method-badge ' + m;
+}
+
+function useToken() {
+  const t = document.getElementById('savedToken').value.trim();
+  if (t) document.getElementById('authHeader').value = t.startsWith('Bearer ') ? t : `Bearer ${t}`;
+}
+
+function clearToken() {
+  document.getElementById('savedToken').value = '';
+  document.getElementById('authHeader').value = '';
+  document.getElementById('tokenDisplay').style.display = 'none';
+}
+
+async function sendRequest() {
+  const method = document.getElementById('method').value;
+  const url = document.getElementById('url').value.trim();
+  const authHdr = document.getElementById('authHeader').value.trim();
+  const bodyText = document.getElementById('body').value.trim();
+  const fullUrl = url.startsWith('http') ? url : BASE + url;
+
+  document.getElementById('loading').style.display = 'block';
+  document.getElementById('responseBody').textContent = 'Loading...';
+  document.getElementById('statusBadge').style.display = 'none';
+  document.getElementById('responseTime').textContent = '';
+
+  const headers = { 'Accept': 'application/json' };
+  const options = { method, headers };
+
+  if (authHdr) headers.Authorization = authHdr;
+
+  if (bodyText && method !== 'GET' && method !== 'DELETE') {
+    try { JSON.parse(bodyText); } catch(e) {
+      document.getElementById('responseBody').textContent = 'Invalid JSON in request body:\n' + e.message;
+      document.getElementById('loading').style.display = 'none';
+      return;
+    }
+    headers['Content-Type'] = 'application/json';
+    options.body = bodyText;
+  }
+
+  const t0 = performance.now();
+  try {
+    const res = await fetch(fullUrl, options);
+    const ms = Math.round(performance.now() - t0);
+    const text = await res.text();
+
+    let formatted;
+    try { formatted = JSON.stringify(JSON.parse(text), null, 2); }
+    catch { formatted = text; }
+
+    document.getElementById('responseBody').innerHTML = highlight(formatted);
+
+    const badge = document.getElementById('statusBadge');
+    badge.textContent = res.status + ' ' + res.statusText;
+    badge.className = 'status-badge ' + (res.status < 300 ? 's2xx' : res.status < 500 ? 's4xx' : 's5xx');
+    badge.style.display = 'inline-block';
+    document.getElementById('responseTime').textContent = ms + 'ms';
+
+    try {
+      const json = JSON.parse(text);
+      if (json?.data?.token) {
+        document.getElementById('savedToken').value = json.data.token;
+        document.getElementById('authHeader').value = `Bearer ${json.data.token}`;
+        const td = document.getElementById('tokenDisplay');
+        td.textContent = 'Token saved: ' + json.data.token;
+        td.style.display = 'block';
+      }
+      if (json?.operation === 'Logout' && json?.success) {
+        clearToken();
+      }
+    } catch {}
+  } catch (err) {
+    document.getElementById('responseBody').textContent = 'Network error:\n' + err.message;
+  }
+
+  document.getElementById('loading').style.display = 'none';
+}
+
+function highlight(json) {
+  return json
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/("(\\u[\da-fA-F]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, m => {
+      let cls = 'color:#f78c6c';
+      if (/^"/.test(m)) {
+        cls = /:\s*$/.test(m) ? 'color:#82aaff' : 'color:#c3e88d';
+      } else if (/true|false/.test(m)) {
+        cls = 'color:#c792ea';
+      } else if (/null/.test(m)) {
+        cls = 'color:#546e7a';
+      }
+      return `<span style="${cls}">${m}</span>`;
+    });
+}
+
+updateMethod();
+loadPreset('teachers');
+</script>
+</body>
+</html>
+

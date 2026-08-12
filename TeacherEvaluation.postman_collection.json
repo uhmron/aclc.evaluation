@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "Teacher Evaluation API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Teachers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><getTeachers/></soap:Body></soap:Envelope>"
+        },
+        "url": "http://localhost/webdev/api/soap/server.php"
+      }
+    },
+    {
+      "name": "Get All Questions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><getQuestions/></soap:Body></soap:Envelope>"
+        },
+        "url": "http://localhost/webdev/api/soap/server.php"
+      }
+    },
+    {
+      "name": "Submit Evaluation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><submitEvaluation><teacher_id>1</teacher_id><evaluator_name>John Doe</evaluator_name><evaluator_email>john@example.com</evaluator_email><ratings><rating><question_id>1</question_id><rating_value>5</rating_value></rating><rating><question_id>2</question_id><rating_value>4</rating_value></rating></ratings><comments>Great teacher!</comments></submitEvaluation></soap:Body></soap:Envelope>"
+        },
+        "url": "http://localhost/webdev/api/soap/server.php"
+      }
+    },
+    {
+      "name": "Get Results",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><getResults/></soap:Body></soap:Envelope>"
+        },
+        "url": "http://localhost/webdev/api/soap/server.php"
+      }
+    }
+  ]
+}

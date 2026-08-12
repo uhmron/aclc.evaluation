@@ -1,0 +1,40 @@
+[30-Mar-2026 10:29:29 Europe/Berlin] === API Request ===
+[30-Mar-2026 10:29:29 Europe/Berlin] REQUEST_URI: /webdev/api/server.php?action=teachers
+[30-Mar-2026 10:29:29 Europe/Berlin] REQUEST_METHOD: GET
+[30-Mar-2026 10:29:29 Europe/Berlin] Database connected successfully
+[30-Mar-2026 10:50:35 Europe/Berlin] === API Request ===
+[30-Mar-2026 10:50:35 Europe/Berlin] REQUEST_URI: /webdev/api/server.php?action=teacher
+[30-Mar-2026 10:50:35 Europe/Berlin] REQUEST_METHOD: GET
+[30-Mar-2026 10:50:35 Europe/Berlin] Database connected successfully
+[30-Mar-2026 10:50:41 Europe/Berlin] === API Request ===
+[30-Mar-2026 10:50:41 Europe/Berlin] REQUEST_URI: /webdev/api/server.php?action=teachers
+[30-Mar-2026 10:50:41 Europe/Berlin] REQUEST_METHOD: GET
+[30-Mar-2026 10:50:41 Europe/Berlin] Database connected successfully
+[30-Mar-2026 11:23:34 Europe/Berlin] === API Request ===
+[30-Mar-2026 11:23:34 Europe/Berlin] REQUEST_URI: /webdev/api/server.php?action=subjects
+[30-Mar-2026 11:23:34 Europe/Berlin] REQUEST_METHOD: GET
+[30-Mar-2026 11:23:34 Europe/Berlin] Database connected successfully
+[30-Mar-2026 11:23:41 Europe/Berlin] === API Request ===
+[30-Mar-2026 11:23:41 Europe/Berlin] REQUEST_URI: /webdev/api/server.php?action=subject
+[30-Mar-2026 11:23:41 Europe/Berlin] REQUEST_METHOD: GET
+[30-Mar-2026 11:23:41 Europe/Berlin] Database connected successfully
+[30-Mar-2026 11:27:54 Europe/Berlin] === API Request ===
+[30-Mar-2026 11:27:54 Europe/Berlin] REQUEST_URI: /webdev/api/server.php?action=teachers%0A
+[30-Mar-2026 11:27:54 Europe/Berlin] REQUEST_METHOD: GET
+[30-Mar-2026 11:27:54 Europe/Berlin] Database connected successfully
+[30-Mar-2026 11:28:01 Europe/Berlin] === API Request ===
+[30-Mar-2026 11:28:01 Europe/Berlin] REQUEST_URI: /webdev/api/server.php?action=teachers
+[30-Mar-2026 11:28:01 Europe/Berlin] REQUEST_METHOD: GET
+[30-Mar-2026 11:28:01 Europe/Berlin] Database connected successfully
+[30-Mar-2026 11:28:10 Europe/Berlin] === API Request ===
+[30-Mar-2026 11:28:10 Europe/Berlin] REQUEST_URI: /webdev/api/server.php?action=subjects
+[30-Mar-2026 11:28:10 Europe/Berlin] REQUEST_METHOD: GET
+[30-Mar-2026 11:28:10 Europe/Berlin] Database connected successfully
+[30-Mar-2026 11:28:26 Europe/Berlin] === API Request ===
+[30-Mar-2026 11:28:26 Europe/Berlin] REQUEST_URI: /webdev/api/server.php?action=test
+[30-Mar-2026 11:28:26 Europe/Berlin] REQUEST_METHOD: GET
+[30-Mar-2026 11:28:26 Europe/Berlin] Database connected successfully
+[30-Mar-2026 11:29:15 Europe/Berlin] === API Request ===
+[30-Mar-2026 11:29:15 Europe/Berlin] REQUEST_URI: /webdev/api/server.php?action=teachers
+[30-Mar-2026 11:29:15 Europe/Berlin] REQUEST_METHOD: POST
+[30-Mar-2026 11:29:15 Europe/Berlin] Database connected successfully

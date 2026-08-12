@@ -1,0 +1,10 @@
+# Enable rewrite engine
+RewriteEngine On
+
+# Make sure PATH_INFO works
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/(.*)$ api/server.php/$1 [L,QSA]
+
+# Alternative: Also handle direct access
+RewriteRule ^api/server\.php/(.*)$ api/server.php/$1 [L,QSA]
